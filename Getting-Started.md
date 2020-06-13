@@ -6,4 +6,5 @@ Once you've got the example set up locally, we can walk though...
 
 * [[Running Stylus]]
 * [[Creating a Monitor Page]]
+* [[Configuration]]
 * [[Advanced Configuration]]
