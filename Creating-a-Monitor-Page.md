@@ -32,6 +32,8 @@ These are the recommended options you can use to create a standalone SVG file.
 
 ![](https://raw.githubusercontent.com/mmastrac/stylus/master/docs/svg-demo/screen-5.png)
 
+The final result.
 
+![](https://raw.githubusercontent.com/mmastrac/stylus/master/docs/svg-demo/example.svg)
 
 [diagrams.net]: https://app.diagrams.net/?splash=0&p=svgdata
