@@ -10,6 +10,8 @@ There are a number of options for running *Stylus*.
 
 The recommended option is to use Docker. A multi-arch Docker container is available under the repository `mmastrac/stylus` at https://hub.docker.com/r/mmastrac/stylus/.
 
+Note that the container is hard-wired to run against a configuration file located in the container at `/srv/config.yaml`, and assumes that the remainder of the configuration is located in subdirectories of `/srv`.
+
 ```
 # Assume that this is running against the stylus example, this will map the example directory into
 # the container's /srv folder. The container will automatically load config.yaml from this folder!
@@ -22,7 +24,7 @@ If you would like to run it from a static binary, you may find a number of pre-b
 
 ```
 # This will run against the example in ~/stylus/
-stylus-(arch) ~/stylus/
+stylus-(arch) ~/stylus/config.yaml
 ```
 
 ### Cargo
@@ -31,7 +33,7 @@ For any platform where `cargo` is natively available, you can simply `cargo inst
 
 ```
 cargo install stylus
-stylus ~/stylus/
+stylus ~/stylus/config.yaml
 ```
 
 ### From Source
@@ -39,6 +41,6 @@ stylus ~/stylus/
 If you have the source downloaded, you can run `stylus` directly from that source directory.
 
 ```
-cargo run -- ~/stylus/
+cargo run -- ~/stylus/config.yaml
 ```
 
