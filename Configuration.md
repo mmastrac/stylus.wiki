@@ -1,0 +1,96 @@
+# Configuration
+
+The **stylus** configuration is split into two categories:
+
+## Server Configuration
+
+The first is the main server configuration, stored in `config.yaml` in the root directory of the configuration. This controls the overall server behaviour (including listening ports) and the CSS layout. It also points **stylus** to the monitoring directory (`monitor.d` by default).
+
+```
+# Stylus will fail to load any configuration without a version of 1 (for future extensibility)
+version: 1
+
+# HTTP server configuration
+server:
+  # Listen port
+  port: 8000
+  # Static file directory
+  static: static
+
+# Monitor configuration
+monitor:
+  # The top-level directory that stylus looks for monitor directories
+  dir: monitor.d
+
+css:
+  # Arbitrary metadata can be associated with each of the four states: blank (no state),
+  # red (failed), yellow (timed out) or green (success).
+
+  # Use metadata to get prettier colors - note that we can add arbitrary string keys and values here
+  metadata:
+    black:
+      color: "white"
+    red:
+      color: "#fa897b"
+    yellow:
+      color: "#ffdd94"
+    green:
+      color: "#d0e6a5"
+  rules:
+    # Style the HTML/SVG with the appropriate status color
+    - selectors: "
+        #{{monitor.id}},
+        [data-monitor-id=\"{{monitor.id}}\"] > *
+      "
+      declarations: "
+        background-color: {{monitor.status.css.metadata.color}} !important;
+        fill: {{monitor.status.css.metadata.color}} !important;
+      "
+    # Add some text for the status/return value of the script
+    - selectors: "
+        #{{monitor.id}} td:nth-child(2)::after
+      "
+      declarations: "
+        content: \"status={{monitor.status.status}} retval={{monitor.status.code}}\"
+      "
+    # Add the full description to the table
+    - selectors: "
+        #{{monitor.id}} td:nth-child(3)::after
+      "
+      declarations: "
+        content: \"{{monitor.status.description}}\"
+      "
+```
+
+## Monitor Configuration
+
+### Standard Monitor
+
+A standard monitor consists of a single test for a single host.
+
+```
+test:
+  # How often the test is run. The interval restarts from the last success or failure of the test.
+  interval: 60s
+  # How long the script will be given to run before it is killed.
+  timeout: 30s
+  # The test command to run, relative to the monitor directory. The PATH is not used and the file must be
+  # directly executable.
+  command: test.sh
+```
+
+### Group Monitor
+
+A group monitor allows a single test script's execution to update the state for multiple hosts. 
+
+```
+group:
+    id: port-{{ index }}
+    axes:
+        - name: index
+          values: [0, 1, 2, 3, 4, 5, 6, 7]
+    test:
+        interval: 60s
+        timeout: 30s
+        command: test.sh
+```
