@@ -1,4 +1,4 @@
-The **stylus** configuration is split into two categories:
+The *Stylus* configuration is split into two categories:
 
 ## Server Configuration
 
@@ -68,6 +68,8 @@ A standard monitor consists of a single test for a single host.
 
 ```
 test:
+  # (optional) The internal ID to use for this test. If omitted, the ID is inferred from the monitor directory's name.
+  id: foo
   # How often the test is run. The interval restarts from the last success or failure of the test.
   interval: 60s
   # How long the script will be given to run before it is killed.
@@ -83,10 +85,17 @@ A group monitor allows a single test script's execution to update the state for 
 
 ```
 group:
+    # The ID pattern for this group. This ID must use interpolation from axis values to generate a set of
+    # globally unique IDs. 
     id: port-{{ index }}
+
+    # The configuration axes.
     axes:
+        # The Axis name and a list of values
         - name: index
           values: [0, 1, 2, 3, 4, 5, 6, 7]
+
+    # A standard monitor configuration (see the Standard Monitor description)
     test:
         interval: 60s
         timeout: 30s
