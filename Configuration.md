@@ -4,7 +4,7 @@ The *Stylus* configuration is split into two categories:
 
 The first is the main server configuration, stored in `config.yaml` in the root directory of the configuration. This controls the overall server behaviour (including listening ports) and the CSS layout. It also points **stylus** to the monitoring directory (`monitor.d` by default).
 
-```
+```yaml
 # Stylus will fail to load any configuration without a version of 1 (for future extensibility)
 version: 1
 
@@ -66,7 +66,7 @@ css:
 
 A standard monitor consists of a single test for a single host.
 
-```
+```yaml
 test:
   # (optional) The internal ID to use for this test. If omitted, the ID is inferred from the monitor directory's name.
   id: foo
@@ -83,7 +83,7 @@ test:
 
 A group monitor allows a single test script's execution to update the state for multiple hosts. 
 
-```
+```yaml
 group:
     # The ID pattern for this group. This ID must use interpolation from axis values to generate a set of
     # globally unique IDs. 
