@@ -1,5 +1,3 @@
-# Configuration
-
 The **stylus** configuration is split into two categories:
 
 ## Server Configuration
