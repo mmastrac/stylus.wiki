@@ -1,6 +1,3 @@
-
-## Running Stylus
-
 There are a number of options for running *Stylus*.
 
 ### Docker
