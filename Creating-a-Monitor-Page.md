@@ -1,5 +1,3 @@
-# Creating a Monitor Page
-
 **Stylus** works particularly well with [SVG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics) diagrams, but can use any markup language that supports either CSS or dynamic updates via JSON data (eg: Angular, React, etc).
 
 ## SVG
