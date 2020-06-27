@@ -76,6 +76,10 @@ test:
 ```
 
 Output from the test's standard output and standard error streams are captured and available from the logging endpoint.
+A test that has not run or completed yet will be in a blank state. A test that has timed out will be in the yellow state.
+Tests that fail by returning a value other than zero will be red, and those that return zero will be in the green state.
+
+Tests scripts may also set metadata associated with the run. More information on this is available in [[Advanced Configuration]].
 
 ### Group Monitor
 
