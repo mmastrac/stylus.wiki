@@ -83,7 +83,8 @@ Tests scripts may also set metadata associated with the run. More information on
 
 ### Group Monitor
 
-See [[Advanced Configuration]] for examples of configuring a group monitor.
+A group may be configured such that a single script may update states for multiple monitors. See [[Advanced Configuration]] for examples
+of configuring such a group monitor.
 
 ## CSS Interpolation
 
