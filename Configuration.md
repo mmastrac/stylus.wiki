@@ -2,7 +2,7 @@ The *Stylus* configuration is split into two categories:
 
 ## Server Configuration
 
-The first is the main server configuration, stored in `config.yaml` in the root directory of the configuration. This controls the overall server behaviour (including listening ports) and the CSS layout. It also points **stylus** to the monitoring directory (`monitor.d` by default).
+The first is the main server configuration, stored in `config.yaml` in the root directory of the configuration. This controls the overall server behaviour (including listening ports) and the CSS layout. It also points *Stylus* to the monitoring directory (`monitor.d` by default).
 
 ```yaml
 # Stylus will fail to load any configuration without a version of 1 (for future extensibility)
