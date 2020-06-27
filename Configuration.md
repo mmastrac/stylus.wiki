@@ -117,11 +117,11 @@ echo '@@STYLUS@@ group.port-7.status.status="red"'
 Interpolation is used in the `css` block to control the display. The interpolation library under the hood is
 [handlebars-rust](https://github.com/sunng87/handlebars-rust) and any of the advanced syntaxes may be used.
 
-Generally a monitor's output is interpolated from its status JSON, which will generally have the following form:
+Generally a monitor's output is interpolated from its status JSON, which will have the following form:
 
 ```json
     {
-      "id": "group",
+      "id": "my-id",
       "config": {
         "interval": "1m",
         "timeout": "30s",
@@ -140,5 +140,14 @@ Generally a monitor's output is interpolated from its status JSON, which will ge
           "key": "value1"
         }
       }
-  }
+    }
+```
+
+The root object is named `monitor`, and you may choose to use any of the keys as such:
+
+```
+{{monitor.id}} = my-id
+{{monitor.status.status}} = green
+{{monitor.status.css.metadata.color}} = #d0e6a5
+{{monitor.status.metadata.key}} = value1
 ```
