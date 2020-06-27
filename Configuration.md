@@ -26,7 +26,7 @@ css:
 
   # Use metadata to get prettier colors - note that we can add arbitrary string keys and values here
   metadata:
-    black:
+    blank:
       color: "white"
     red:
       color: "#fa897b"
@@ -110,4 +110,35 @@ echo '@@STYLUS@@ group.port-4.status.status="green"'
 echo '@@STYLUS@@ group.port-5.status.status="yellow"'
 echo '@@STYLUS@@ group.port-6.status.status="yellow"'
 echo '@@STYLUS@@ group.port-7.status.status="red"'
+```
+
+## CSS Interpolation
+
+Interpolation is used in the `css` block to control the display. The interpolation library under the hood is
+[handlebars-rust](https://github.com/sunng87/handlebars-rust) and any of the advanced syntaxes may be used.
+
+Generally a monitor's output is interpolated from its status JSON, which will generally have the following form:
+
+```json
+    {
+      "id": "group",
+      "config": {
+        "interval": "1m",
+        "timeout": "30s",
+        "command": "/full/path/to/test.sh"
+      },
+      "status": {
+        "status": "green",
+        "code": 0,
+        "description": "Success",
+        "css": {
+          "metadata": {
+            "color": "#d0e6a5"
+          }
+        },
+        "metadata": {
+          "key": "value1"
+        }
+      }
+  }
 ```
