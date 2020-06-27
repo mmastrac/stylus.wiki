@@ -101,3 +101,17 @@ group:
         timeout: 30s
         command: test.sh
 ```
+
+The group's test script is unique in that it must output state-modifying commands to its standard output. Each
+of these state-modifying commands starts with the prefix `@@STYLUS@@`.
+
+```bash
+echo '@@STYLUS@@ group.port-0.status.status="yellow"'
+echo '@@STYLUS@@ group.port-1.status.status="green"'
+echo '@@STYLUS@@ group.port-2.status.status="yellow"'
+echo '@@STYLUS@@ group.port-3.status.status="green"'
+echo '@@STYLUS@@ group.port-4.status.status="green"'
+echo '@@STYLUS@@ group.port-5.status.status="yellow"'
+echo '@@STYLUS@@ group.port-6.status.status="yellow"'
+echo '@@STYLUS@@ group.port-7.status.status="red"'
+```
