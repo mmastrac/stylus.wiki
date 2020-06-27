@@ -75,6 +75,8 @@ test:
   command: test.sh
 ```
 
+Output from the test's standard output and standard error streams are captured and available from the logging endpoint.
+
 ### Group Monitor
 
 See [[Advanced Configuration]] for examples of configuring a group monitor.
