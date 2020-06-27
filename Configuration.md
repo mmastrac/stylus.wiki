@@ -34,6 +34,8 @@ css:
       color: "#ffdd94"
     green:
       color: "#d0e6a5"
+
+  # Specify a number of rules - selector/declaration pairs. Each pair will generate a CSS block.
   rules:
     # Style the HTML/SVG with the appropriate status color
     - selectors: "
@@ -51,13 +53,7 @@ css:
       declarations: "
         content: \"status={{monitor.status.status}} retval={{monitor.status.code}}\"
       "
-    # Add the full description to the table
-    - selectors: "
-        #{{monitor.id}} td:nth-child(3)::after
-      "
-      declarations: "
-        content: \"{{monitor.status.description}}\"
-      "
+
 ```
 
 ## Monitor Configuration
