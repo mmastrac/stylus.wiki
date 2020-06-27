@@ -152,3 +152,6 @@ The root object is named `monitor`, and you may choose to use any of the keys as
 {{monitor.status.css.metadata.color}} = #d0e6a5
 {{monitor.status.metadata.key}} = value1
 ```
+
+You may use additional text content around the interpolation blocks. For example, `background-color: {{monitor.status.css.metadata.color}} !important;` will interpolate to `background-color: #d0e6a5 !important`.
+
