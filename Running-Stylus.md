@@ -18,7 +18,7 @@ If you would like to run it from a static binary, you may find a number of pre-b
 
 ```bash
 # This will run against the example in ~/stylus/
-stylus-(arch) ~/stylus/config.yaml
+stylus_<arch> ~/stylus/config.yaml
 ```
 
 ### Cargo
