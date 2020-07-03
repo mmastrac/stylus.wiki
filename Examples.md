@@ -45,7 +45,8 @@ snmp_check () {
 
 snmp_parse () {
     cat - | jq -r '
-        select(.ifType=="ethernetCsmacd") 
+        # Only parse ethernet ports and omit anything that looks like a vlan port (ending with a .xxxx)
+        select(.ifType=="ethernetCsmacd" and (.ifDescr | test("\\.\\d+$") | not)) 
         | "@@STYLUS@@ group.'$STYLUS_MONITOR_ID'-" 
             + .ifIndex 
             + ".status.status=" 
