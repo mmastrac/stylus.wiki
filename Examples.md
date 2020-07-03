@@ -1,3 +1,9 @@
+There's a few approaches you can take to monitoring. This is not a comprehensive list, but should support most devices you wish to monitor.
+
+* [SSH](#ssh)
+* [SNMP](#snmp)
+* [Web scraping](#web)
+
 # SSH
 
 Depending on your security requirements, you may wish to loosen some of your SSH client's security check requirements. By disabling strict host key checking and host IP checking, your monitors will be more reliable but there will be [some tradeoffs](https://security.stackexchange.com/questions/161520/what-is-the-actual-drawback-of-checkhostip-no).
