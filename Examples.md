@@ -43,7 +43,8 @@ snmp_check () {
     ] | group_by(.idx) | .[] | from_entries'
 }
 
-snmp_check | jq 
+# Map the SNMP JSON output to @@STYLUS@@ metadata updates
+snmp_check | jq '"@@STYLUS@@ group.port-" + .ifIndex + ".status.status=" + (if .ifOperStatus == "up" then "green" else "blank" end)' 
 ```
 
 # SSH
