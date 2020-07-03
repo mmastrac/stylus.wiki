@@ -33,7 +33,7 @@ ping -c 1 ${STYLUS_MONITOR_ID}
 
 SNMP is a useful way to write more complex checks, but the output of the tools requires some massaging. 
 
-```
+```bash
 snmp_check () {
     local host="$STYLUS_MONITOR_ID"
     ARR=`snmpbulkwalk -OsQ -c public $host ifTable`
