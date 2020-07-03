@@ -8,7 +8,7 @@ There's a few approaches you can take to monitoring. This is not a comprehensive
 
 Depending on your security requirements, you may wish to loosen some of your SSH client's security check requirements. By disabling strict host key checking and host IP checking, your monitors will be more reliable but there will be [some tradeoffs](https://security.stackexchange.com/questions/161520/what-is-the-actual-drawback-of-checkhostip-no).
 
-```
+```bash
 ssh <...> -oStrictHostKeyChecking=no -oCheckHostIP=no
 ```
 
@@ -30,7 +30,7 @@ host *
 ## Basic SSH check
 
 
-```
+```bash
 # Assumes that `ssh_config` lives in the same folder as this script 
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 SSH_CONFIG=$DIR/ssh_config
@@ -46,7 +46,7 @@ ssh_check
 
 ## SSH + gather basic hardware info
 
-```
+```bash
 # Assumes that `ssh_config` lives in the same folder as this script 
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 SSH_CONFIG=$DIR/ssh_config
