@@ -1,7 +1,7 @@
 There's a few approaches you can take to monitoring. This is not a comprehensive list, but should support most devices you wish to monitor.
 
-* [SSH](#ssh)
-* [SNMP](#snmp)
+* [SSH](#ssh) ([secure shell](https://en.wikipedia.org/wiki/Secure_Shell))
+* [SNMP](#snmp) ([simple network management protocol](https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol))
 * [Web scraping](#web)
 
 # SSH
