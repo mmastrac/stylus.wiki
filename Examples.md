@@ -1,8 +1,32 @@
 There's a few approaches you can take to monitoring. This is not a comprehensive list, but should support most devices you wish to monitor.
 
+* [HTML/API scraping](#web) (via [jq](https://github.com/stedolan/jq) and [pup](https://github.com/ericchiang/pup))
+* [Ping](#ping)
 * [SSH](#ssh) ([secure shell](https://en.wikipedia.org/wiki/Secure_Shell))
 * [SNMP](#snmp) ([simple network management protocol](https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol))
-* [HTML/API scraping](#web) (via [jq](https://github.com/stedolan/jq) and [pup](https://github.com/ericchiang/pup))
+
+# General tips
+
+Because monitor scripts may have a large number of moving parts, consider using [safe shell scripting)(https://sipb.mit.edu/doc/safe-shell/) techniques
+to ensure that any failure of any kind will return an error code.
+
+In addition `set -x` can be useful to print all commands that run as part of a monitor script. These are available in the logging endpoints and will
+show you the expansion of environment variables.
+
+```bash
+#!/bin/bash
+set -xeuf -o pipefail
+```
+
+# Ping
+
+The simplest monitor is a ping script. One ping is usually enough for most cases. You can pass a timeout to ping, but *Stylus* will automatically kill
+processes if they run too long.
+
+```bash
+#!/bin/bash
+ping -c 1 ${STYLUS_MONITOR_ID}
+```
 
 # SSH
 
