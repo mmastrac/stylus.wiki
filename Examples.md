@@ -2,7 +2,7 @@ There's a few approaches you can take to monitoring. This is not a comprehensive
 
 * [SSH](#ssh) ([secure shell](https://en.wikipedia.org/wiki/Secure_Shell))
 * [SNMP](#snmp) ([simple network management protocol](https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol))
-* [Web scraping](#web)
+* [HTML/API scraping](#web) (via [jq](https://github.com/stedolan/jq) and [pup](https://github.com/ericchiang/pup))
 
 # SSH
 
