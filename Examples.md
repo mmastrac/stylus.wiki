@@ -1,5 +1,6 @@
 There's a few approaches you can take to monitoring. This is not a comprehensive list, but should support most devices you wish to monitor.
 
+* [General tips](#general-tips)
 * [HTML/API scraping](#web) (via [jq](https://github.com/stedolan/jq) and [pup](https://github.com/ericchiang/pup))
 * [Ping](#ping)
 * [SSH](#ssh) ([secure shell](https://en.wikipedia.org/wiki/Secure_Shell))
@@ -26,6 +27,23 @@ processes if they run too long.
 ```bash
 #!/bin/bash
 ping -c 1 ${STYLUS_MONITOR_ID}
+```
+
+# SNMP
+
+SNMP is a useful way to write more complex checks, but the output of the tools requires some massaging. 
+
+```
+snmp_check () {
+    local host="$STYLUS_MONITOR_ID"
+    ARR=`snmpbulkwalk -OsQ -c public $host ifTable`
+    jq -n --arg inarr "${ARR}" '[$inarr | split("\n")
+        | .[]
+        | capture("(?<key>[^\\.]+)\\.(?<idx>\\d+)\\s+=\\s+(?<value>.*)")
+    ] | group_by(.idx) | .[] | from_entries'
+}
+
+snmp_check | jq 
 ```
 
 # SSH
