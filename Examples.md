@@ -43,6 +43,17 @@ snmp_check () {
     ] | group_by(.idx) | .[] | from_entries'
 }
 
+# Some legacy devices only respond to SNMP v1
+snmp_v1_check () {
+    local host="$STYLUS_MONITOR_ID"
+    ARR=`snmpwalk -v1 -OsQ -c public $host ifTable`
+    jq -n --arg inarr "${ARR}" '[$inarr | split("\n")
+        | .[]
+        | capture("(?<key>[^\\.]+)\\.(?<idx>\\d+)\\s+=\\s+(?<value>.*)")
+    ] | group_by(.idx) | .[] | from_entries'
+}
+
+
 snmp_parse () {
     cat - | jq -r '
         # Only parse ethernet ports and omit anything that looks like a vlan port (ending with a .xxxx)
