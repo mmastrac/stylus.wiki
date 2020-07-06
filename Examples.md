@@ -8,6 +8,8 @@ There's a few approaches you can take to monitoring. This is not a comprehensive
 
 # General tips
 
+## Safe Scripting
+
 Because monitor scripts may have a large number of moving parts, consider using [safe shell scripting](https://sipb.mit.edu/doc/safe-shell/) techniques
 to ensure that any failure of any kind will return an error code.
 
@@ -18,6 +20,12 @@ show you the expansion of environment variables.
 #!/bin/bash
 set -xeuf -o pipefail
 ```
+
+## Testing your configurations
+
+As monitor scripts using metadata can be somewhat tricky to get right, *Stylus* includes a `--test` command-line argument to allow you to develop
+your test script in a slightly more interactive manner. The output from `--test` will include the test script's stdout and stderr streams, plus the
+parsed monitor state as JSON, and the final rendered CSS.
 
 # HTML/API scraping
 
