@@ -1,14 +1,14 @@
 There's a few approaches you can take to monitoring. This is not a comprehensive list, but should support most devices you wish to monitor.
 
 * [General tips](#general-tips)
-* [HTML/API scraping](#web) (via [jq](https://github.com/stedolan/jq) and [pup](https://github.com/ericchiang/pup))
+* [HTML/API scraping](#htmlapi-scraping) (via [jq](https://github.com/stedolan/jq) and [pup](https://github.com/ericchiang/pup))
 * [Ping](#ping)
 * [SSH](#ssh) ([secure shell](https://en.wikipedia.org/wiki/Secure_Shell))
 * [SNMP](#snmp) ([simple network management protocol](https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol))
 
 # General tips
 
-Because monitor scripts may have a large number of moving parts, consider using [safe shell scripting)(https://sipb.mit.edu/doc/safe-shell/) techniques
+Because monitor scripts may have a large number of moving parts, consider using [safe shell scripting](https://sipb.mit.edu/doc/safe-shell/) techniques
 to ensure that any failure of any kind will return an error code.
 
 In addition `set -x` can be useful to print all commands that run as part of a monitor script. These are available in the logging endpoints and will
@@ -17,6 +17,40 @@ show you the expansion of environment variables.
 ```bash
 #!/bin/bash
 set -xeuf -o pipefail
+```
+
+# HTML/API scraping
+
+Some devices can be tested using a simple cURL script:
+
+```bash
+curl --silent --max-time 2 <url>
+```
+
+In other cases you may want to scrape HTML. The `pup` tool is included in the docker image to make this easier. You can use the `json{}` filter to pass
+a pre-processed HTML DOM tree to `jq` for further processing.
+
+This example scrapes the power state from a Web Power Switch 7:
+
+```bash
+#!/bin/bash
+set -euf -o pipefail
+
+function fetch() {
+    curl --silent --max-time 2 --basic -u <credentials> <url> \
+        | pup -c "table table tr[bgcolor=#F4F4F4] json{}" \
+        | jq "[.[] | [.children | .. | .text? | select(. != null)] | { \"name\": .[1], \"state\": (.[2]==\"ON\") }]"
+}
+
+n=0
+until [ "$n" -ge 10 ]
+do
+   HTML=`fetch` && break
+   n=$((n+1)) 
+done
+
+echo $HTML | \
+    jq -r -e ". | to_entries | .[] | \"@@STYLUS@@ group.power-\" + (.key + 1 | tostring) + \".status.status=\" + if .value.state then \"\\\"green\\\"\" else \"\\\"blank\\\"\" end"
 ```
 
 # Ping
